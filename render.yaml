@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: genai-podcast-condenser-studio
+    runtime: python
+    plan: free
+    rootDir: "Podcast Condenser-20250106T081355Z-001/Podcast Condenser"
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120"
+    healthCheckPath: "/api/health"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: OPENAI_MODEL
+        value: "gpt-4o-mini"
