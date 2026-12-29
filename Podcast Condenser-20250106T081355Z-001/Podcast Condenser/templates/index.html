@@ -1,170 +1,431 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Video Summarizer</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-        header {
-            width: 100%;
-            padding: 30px 20px;
-            background: linear-gradient(45deg, #ff5e62, #ff9966);
-            color: white;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            position: relative;
-            border-bottom: 3px solid #ff8a47;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 2.8em;
-            font-weight: bold;
-            text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.3);
-        }
-        main {
-            width: 80%;
-            max-width: 900px;
-            background: white;
-            padding: 30px;
-            margin: 20px 0;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        label {
-            font-size: 1.1em;
-            color: #333;
-            margin-bottom: 10px;
-        }
-        input, textarea {
-            width: 80%;
-            padding: 12px;
-            font-size: 16px;
-            border-radius: 10px;
-            border: 1px solid #ccc;
-            margin-bottom: 20px;
-            box-sizing: border-box;
-            transition: border 0.3s;
-        }
-        input:focus, textarea:focus {
-            border: 1px solid #ff5e62;
-            outline: none;
-        }
-        button {
-            padding: 15px 30px;
-            font-size: 18px;
-            color: white;
-            background-color: #ff5e62;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        button:hover {
-            background-color: #ff9966;
-        }
-        .loader {
-            display: none;
-            border: 8px solid #f3f3f3;
-            border-top: 8px solid #0078d7;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            animation: spin 2s linear infinite;
-            margin: 20px auto;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        footer {
-            width: 100%;
-            padding: 15px;
-            background: #ff5e62;
-            color: white;
-            text-align: center;
-            position: absolute;
-            bottom: 0;
-            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
-        }
-        footer h2 {
-            margin: 0;
-            font-size: 1.1em;
-        }
-        .logo-top-right {
-            position: absolute;
-            top: 100px;
-            right: 20px;
-            width: 150px;
-            height: 150px;
-        }
-    </style>
+    <title>GenAI Podcast Condenser Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <header>
-        <h1>YouTube Video Summarizer</h1>
+    <!-- Top Studio Navbar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="LIET Generative AI Logo" class="brand-logo">
+                <div>
+                    <div class="brand-title-row">
+                        <h1>GenAI Podcast Condenser</h1>
+                        <span class="version-pill">v2.0 Studio</span>
+                    </div>
+                    <p class="brand-subtitle">Turn long podcasts &amp; lectures into structured briefs, clickable chapters, audio recaps &amp; Q&amp;A</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <button id="btnHistory" class="icon-btn" title="Saved History">
+                    <span class="btn-icon">🕘</span>
+                    <span>History</span>
+                    <span id="historyCount" class="count-badge">0</span>
+                </button>
+                <button id="btnSettings" class="icon-btn" title="AI Provider Settings">
+                    <span class="btn-icon">⚙️</span>
+                    <span>AI Settings</span>
+                    <span id="engineDot" class="status-dot"></span>
+                </button>
+                <button id="btnTheme" class="icon-btn icon-only" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+                    <span id="themeIcon">☀️</span>
+                </button>
+            </div>
+        </div>
     </header>
-    <main>
-        <label for="videoUrl">Enter YouTube Video URL:</label>
-        <input type="text" id="videoUrl" placeholder="Enter YouTube video URL">
 
-        <button onclick="summarizeVideo()">Summarize</button>
+    <main class="container">
+        <!-- Input Studio Card -->
+        <section class="studio-card input-studio">
+            <div class="source-tabs" role="tablist">
+                <button class="source-tab active" data-source="youtube" role="tab" aria-selected="true">
+                    <span>▶</span> YouTube URL
+                </button>
+                <button class="source-tab" data-source="paste" role="tab" aria-selected="false">
+                    <span>📋</span> Paste Transcript
+                </button>
+                <button class="source-tab" data-source="sample" role="tab" aria-selected="false">
+                    <span>✨</span> Try Demo Episode
+                </button>
+            </div>
 
-        <div id="loader" class="loader"></div>
+            <!-- YouTube Panel -->
+            <div id="panel-youtube" class="source-panel active">
+                <label for="videoUrl" class="field-label">YouTube Podcast or Video Link</label>
+                <div class="url-row">
+                    <input
+                        type="text"
+                        id="videoUrl"
+                        class="text-input"
+                        placeholder="https://www.youtube.com/watch?v=... or youtu.be/... or video ID"
+                        autocomplete="off"
+                    >
+                    <button id="btnCondense" class="primary-btn">
+                        <span class="spark">✦</span>
+                        <span>Condense Podcast</span>
+                    </button>
+                </div>
+                <div class="quick-links">
+                    <span class="quick-label">Quick test:</span>
+                    <button class="chip-btn quick-yt" data-url="https://www.youtube.com/watch?v=aircAruvnKk">3Blue1Brown: Neural Networks</button>
+                    <button class="chip-btn quick-yt" data-url="https://www.youtube.com/watch?v=zjkBMFhNj_g">Andrej Karpathy: Intro to LLMs</button>
+                    <button class="chip-btn" id="btnQuickDemo">⚡ Instant Offline Demo</button>
+                </div>
+            </div>
 
-        <label for="summary">Summary:</label>
-        <textarea id="summary" rows="10" readonly></textarea>
+            <!-- Paste Panel -->
+            <div id="panel-paste" class="source-panel">
+                <label for="pasteTitle" class="field-label">Episode / Lecture Title (optional)</label>
+                <input type="text" id="pasteTitle" class="text-input mb-sm" placeholder="e.g., Lex Fridman #400 or CS Lecture Notes">
+                <label for="pasteText" class="field-label">Podcast Transcript (supports optional [MM:SS] timestamps)</label>
+                <textarea id="pasteText" class="textarea-input" rows="5" placeholder="Paste any podcast transcript, lecture notes, or meeting recording text here..."></textarea>
+                <div class="panel-actions-right">
+                    <button id="btnCondensePaste" class="primary-btn">
+                        <span class="spark">✦</span>
+                        <span>Condense Transcript</span>
+                    </button>
+                </div>
+            </div>
 
-        <img src="static/logo.png" class="logo-top-right" alt="Logo">
+            <!-- Sample Panel -->
+            <div id="panel-sample" class="source-panel">
+                <div class="demo-banner">
+                    <div>
+                        <h3>Builders of AI #42: Taking Generative AI from College Prototype to Production</h3>
+                        <p>A built-in 11:32 timestamped episode about Map-Reduce chunking, RAG citations, evaluation, and resilient AI engineering — works 100% offline with zero setup.</p>
+                    </div>
+                    <button id="btnCondenseSample" class="primary-btn">
+                        <span class="spark">✦</span>
+                        <span>Run Demo Now</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls Row -->
+            <div class="controls-bar">
+                <div class="control-group mode-group">
+                    <span class="control-label">Condenser Mode</span>
+                    <div class="mode-pills" id="modePills">
+                        <button class="mode-pill active" data-mode="executive">Executive Brief</button>
+                        <button class="mode-pill" data-mode="study">Study Notes</button>
+                        <button class="mode-pill" data-mode="bullets">Bullet Digest</button>
+                        <button class="mode-pill" data-mode="deep">Deep Dive</button>
+                        <button class="mode-pill" data-mode="social">Social Thread</button>
+                    </div>
+                </div>
+
+                <div class="control-group select-group">
+                    <label for="lengthSelect" class="control-label">Detail Level</label>
+                    <select id="lengthSelect" class="select-input">
+                        <option value="short">Short (Fast Scan)</option>
+                        <option value="medium" selected>Medium (Balanced)</option>
+                        <option value="detailed">Detailed (Thorough)</option>
+                    </select>
+                </div>
+
+                <div class="control-group select-group">
+                    <label for="langSelect" class="control-label">Output Language</label>
+                    <select id="langSelect" class="select-input">
+                        <option value="English" selected>English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                        <option value="German">German</option>
+                        <option value="Arabic">Arabic</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Banner -->
+        <div id="errorBanner" class="alert-banner error hidden" role="alert">
+            <span id="errorText"></span>
+            <button class="alert-close" onclick="hideError()">✕</button>
+        </div>
+
+        <!-- Multi-Stage Loading Progress -->
+        <section id="loadingSection" class="studio-card loading-card hidden">
+            <div class="spinner-ring"></div>
+            <h3 id="loadingTitle">Condensing your podcast...</h3>
+            <div class="progress-steps">
+                <div class="p-step active" id="step1"><span class="p-dot"></span> Fetching metadata</div>
+                <div class="p-step" id="step2"><span class="p-dot"></span> Extracting timestamped transcript</div>
+                <div class="p-step" id="step3"><span class="p-dot"></span> Generating structured insights</div>
+            </div>
+        </section>
+
+        <!-- Results Workspace -->
+        <section id="resultsWorkspace" class="results-workspace hidden">
+            <!-- Fallback Info Notice -->
+            <div id="fallbackBanner" class="alert-banner info hidden">
+                <div>
+                    <strong>Smart Fallback Active:</strong>
+                    <span id="fallbackText"></span>
+                </div>
+                <div class="alert-actions">
+                    <button class="chip-btn" id="btnOpenSettingsFromNotice">Configure AI Key</button>
+                    <button class="alert-close" onclick="document.getElementById('fallbackBanner').classList.add('hidden')">✕</button>
+                </div>
+            </div>
+
+            <!-- KPI Metrics Strip -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Episode Length</span>
+                    <strong id="statDuration" class="metric-value">--:--</strong>
+                    <span id="statWords" class="metric-sub">0 words</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Summary Read Time</span>
+                    <strong id="statReadTime" class="metric-value">0 min</strong>
+                    <span id="statSummaryWords" class="metric-sub">0 words</span>
+                </div>
+                <div class="metric-card accent">
+                    <span class="metric-label">Time Saved</span>
+                    <strong id="statSaved" class="metric-value">0 min</strong>
+                    <span class="metric-sub">Instant comprehension</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Compression Ratio</span>
+                    <strong id="statCompression" class="metric-value">0%</strong>
+                    <span id="statEngine" class="metric-sub">Engine</span>
+                </div>
+            </div>
+
+            <!-- Two-Column Main Studio -->
+            <div class="workspace-grid">
+                <!-- Left Column: Player, Audio Recap, Topics, Export -->
+                <aside class="left-rail">
+                    <div class="studio-card episode-card">
+                        <div id="playerContainer" class="player-wrap"></div>
+                        <div class="episode-meta">
+                            <div class="meta-badges">
+                                <span id="badgeMode" class="pill coral">Executive Brief</span>
+                                <span id="badgeLang" class="pill">English</span>
+                            </div>
+                            <h2 id="episodeTitle" class="episode-title">Episode Title</h2>
+                            <p id="episodeAuthor" class="episode-author">Creator</p>
+                        </div>
+                    </div>
+
+                    <!-- Listen to Summary (Web Speech API) -->
+                    <div class="studio-card audio-card">
+                        <div class="card-head-row">
+                            <h3>🔊 Audio Summary Recap</h3>
+                            <select id="ttsSpeed" class="mini-select" aria-label="Playback speed">
+                                <option value="1">1.0x</option>
+                                <option value="1.25">1.25x</option>
+                                <option value="1.5">1.5x</option>
+                            </select>
+                        </div>
+                        <p class="muted-small">Listen to the TL;DR &amp; key takeaways hands-free.</p>
+                        <div class="audio-controls">
+                            <button id="btnTtsPlay" class="secondary-btn">▶ Play Recap</button>
+                            <button id="btnTtsStop" class="ghost-btn" disabled>■ Stop</button>
+                        </div>
+                    </div>
+
+                    <!-- Key Topics -->
+                    <div class="studio-card">
+                        <h3>🏷️ Key Topics</h3>
+                        <p class="muted-small">Click any topic to search the transcript.</p>
+                        <div id="topicsContainer" class="topics-wrap"></div>
+                    </div>
+
+                    <!-- Export & Share -->
+                    <div class="studio-card">
+                        <h3>📤 Export &amp; Save</h3>
+                        <div class="export-grid">
+                            <button id="btnCopyMd" class="secondary-btn">📋 Copy Markdown</button>
+                            <button id="btnDownloadMd" class="secondary-btn">⬇ Download .md</button>
+                            <button id="btnDownloadTxt" class="ghost-btn">⬇ Plain .txt</button>
+                            <button id="btnDownloadJson" class="ghost-btn">⬇ Raw .json</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Column: Tabbed Intelligence Workspace -->
+                <div class="right-stage studio-card">
+                    <div class="result-tabs" role="tablist">
+                        <button class="result-tab active" data-tab="brief">✦ Condensed Brief</button>
+                        <button class="result-tab" data-tab="visuals">🎨 Visual Maps <span class="mini-badge">3</span></button>
+                        <button class="result-tab" data-tab="chapters">📑 Chapters <span id="chaptersCount" class="mini-badge">0</span></button>
+                        <button class="result-tab" data-tab="chat">💬 Ask the Podcast</button>
+                        <button class="result-tab" data-tab="transcript">📝 Transcript <span id="transcriptCount" class="mini-badge">0</span></button>
+                    </div>
+
+                    <!-- Tab 1: Brief -->
+                    <div id="tab-brief" class="tab-pane active">
+                        <div class="tldr-box">
+                            <div class="section-tag">TL;DR EXECUTIVE HOOK</div>
+                            <p id="tldrText" class="tldr-text"></p>
+                        </div>
+
+                        <div class="brief-section">
+                            <h3 class="section-heading">🎯 Key Takeaways</h3>
+                            <ul id="takeawaysList" class="takeaways-list"></ul>
+                        </div>
+
+                        <div class="brief-section" id="quotesSection">
+                            <h3 class="section-heading">💬 Notable Quotes</h3>
+                            <div id="quotesList" class="quotes-list"></div>
+                        </div>
+
+                        <div class="brief-section" id="actionsSection">
+                            <h3 class="section-heading" id="actionsHeading">✅ Action Items</h3>
+                            <div id="actionsList" class="actions-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Visual Maps (Mind Map, Flow Chart, ERD) -->
+                    <div id="tab-visuals" class="tab-pane">
+                        <div class="visual-toolbar">
+                            <div class="diagram-switcher" role="tablist">
+                                <button class="diagram-pill active" data-diagram="mindmap">🧠 Mind Map</button>
+                                <button class="diagram-pill" data-diagram="flowchart">🔀 Flow Chart</button>
+                                <button class="diagram-pill" data-diagram="erd">🗂️ ERD Diagram</button>
+                            </div>
+
+                            <div class="diagram-actions">
+                                <div class="zoom-group">
+                                    <button id="btnZoomOut" class="ghost-btn mini-btn" title="Zoom out">−</button>
+                                    <span id="zoomLabel" class="zoom-label">100%</span>
+                                    <button id="btnZoomIn" class="ghost-btn mini-btn" title="Zoom in">+</button>
+                                    <button id="btnZoomReset" class="ghost-btn mini-btn" title="Reset zoom">Fit</button>
+                                </div>
+                                <button id="btnToggleCode" class="ghost-btn mini-btn">⟨/⟩ Code</button>
+                                <button id="btnCopyMermaid" class="ghost-btn mini-btn">📋 Copy</button>
+                                <button id="btnDownloadSvg" class="secondary-btn mini-btn">⬇ SVG</button>
+                                <button id="btnDownloadPng" class="secondary-btn mini-btn">⬇ PNG</button>
+                            </div>
+                        </div>
+
+                        <p id="diagramCaption" class="muted-small mb-sm">
+                            Visual hierarchy of themes, chapters, insights, and action items.
+                        </p>
+
+                        <div id="diagramViewport" class="diagram-viewport">
+                            <div id="diagramCanvas" class="diagram-canvas"></div>
+                        </div>
+
+                        <div id="diagramCodeWrap" class="diagram-code-wrap hidden">
+                            <div class="code-header">
+                                <span>Mermaid Source (paste into GitHub, Notion, or Obsidian)</span>
+                            </div>
+                            <pre id="diagramCode" class="diagram-code"></pre>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Chapters -->
+                    <div id="tab-chapters" class="tab-pane">
+                        <p class="muted-small mb-md">Click any timestamp badge to jump straight to that moment in the episode.</p>
+                        <div id="chaptersList" class="chapters-list"></div>
+                    </div>
+
+                    <!-- Tab 3: Ask the Podcast Q&A -->
+                    <div id="tab-chat" class="tab-pane">
+                        <div class="chat-starters" id="chatStarters">
+                            <button class="chip-btn chat-starter">What is the main argument of this episode?</button>
+                            <button class="chip-btn chat-starter">What practical advice do they give?</button>
+                            <button class="chip-btn chat-starter">Summarize the biggest trade-offs mentioned.</button>
+                        </div>
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="chat-bubble assistant">
+                                <strong>Podcast Assistant</strong>
+                                <p>Ask me anything about this episode! I retrieve the exact transcript moments and cite timestamps.</p>
+                            </div>
+                        </div>
+                        <form id="chatForm" class="chat-form">
+                            <input type="text" id="chatInput" class="text-input" placeholder="Ask a question grounded in this podcast..." autocomplete="off">
+                            <button type="submit" id="btnChatSend" class="primary-btn">Ask</button>
+                        </form>
+                    </div>
+
+                    <!-- Tab 4: Searchable Transcript -->
+                    <div id="tab-transcript" class="tab-pane">
+                        <div class="transcript-toolbar">
+                            <input type="text" id="transcriptSearch" class="text-input" placeholder="Search inside transcript...">
+                            <span id="transcriptMatchCount" class="muted-small"></span>
+                            <button id="btnCopyTranscript" class="ghost-btn">📋 Copy All</button>
+                        </div>
+                        <div id="transcriptList" class="transcript-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
-    <footer>
-        <h2>Department of Computer Science Engineering</h2>
+
+    <!-- Slide-over History Drawer -->
+    <div id="drawerBackdrop" class="backdrop hidden"></div>
+    <aside id="historyDrawer" class="drawer hidden" aria-label="Saved Podcast History">
+        <div class="drawer-header">
+            <h3>🕘 Condensed History</h3>
+            <div class="drawer-header-actions">
+                <button id="btnClearHistory" class="ghost-btn danger-text">Clear All</button>
+                <button id="btnCloseHistory" class="icon-btn icon-only">✕</button>
+            </div>
+        </div>
+        <div id="historyList" class="drawer-body"></div>
+    </aside>
+
+    <!-- AI Settings Modal -->
+    <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="settingsTitle">⚙️ AI Engine Settings</h3>
+                <button id="btnCloseSettings" class="icon-btn icon-only">✕</button>
+            </div>
+            <div class="modal-body">
+                <p class="muted-small mb-md">
+                    Keys entered here are stored only in your browser's <code>localStorage</code> and sent per request—never committed to GitHub.
+                </p>
+
+                <label for="cfgEngine" class="field-label">Condenser Engine</label>
+                <select id="cfgEngine" class="select-input full-width mb-sm">
+                    <option value="auto">Auto (LLM if valid key, else Local Smart Engine)</option>
+                    <option value="local">Local Smart Engine Only (100% Free &amp; Offline)</option>
+                    <option value="custom">Custom OpenAI-Compatible Provider (Groq / OpenRouter / Ollama)</option>
+                </select>
+
+                <label for="cfgApiKey" class="field-label">API Key (optional — overrides server .env)</label>
+                <input type="password" id="cfgApiKey" class="text-input mb-sm" placeholder="sk-... or gsk_... or leave blank to use server .env">
+
+                <label for="cfgModel" class="field-label">Model Name</label>
+                <input type="text" id="cfgModel" class="text-input mb-sm" placeholder="gpt-4o-mini">
+
+                <label for="cfgBaseUrl" class="field-label">Custom Base URL (optional, for Groq / OpenRouter / Ollama)</label>
+                <input type="text" id="cfgBaseUrl" class="text-input mb-sm" placeholder="e.g., https://api.groq.com/openai/v1">
+            </div>
+            <div class="modal-footer">
+                <button id="btnResetSettings" class="ghost-btn">Reset Defaults</button>
+                <button id="btnSaveSettings" class="primary-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Footer preserving College Identity -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <img src="{{ url_for('static', filename='Lords.png') }}" alt="Lords Institute of Engineering & Technology" class="college-logo">
+            <div class="footer-text">
+                <strong>Department of Computer Science Engineering</strong>
+                <span>GenAI Podcast Condenser v2.0 • Upgraded from 1st College Project</span>
+            </div>
+        </div>
     </footer>
 
-    <script>
-        async function summarizeVideo() {
-            const videoUrl = document.getElementById('videoUrl').value;
-            if (!videoUrl) {
-                return alert('Please enter a YouTube video URL');
-            }
-
-            document.getElementById('loader').style.display = 'block';
-            document.getElementById('summary').value = '';
-
-            try {
-                const response = await fetch('http://localhost:5000/summarize', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ url: videoUrl })
-                });
-
-                const result = await response.json();
-                if (response.ok) {
-                    document.getElementById('summary').value = result.summary;
-                } else {
-                    alert('Error: ' + result.error);
-                }
-            } catch (error) {
-                console.error('Error:', error);
-                alert('An error occurred while summarizing the video.');
-            } finally {
-                document.getElementById('loader').style.display = 'none';
-            }
-        }
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
