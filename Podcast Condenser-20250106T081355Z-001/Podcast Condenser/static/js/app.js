@@ -792,6 +792,7 @@ async function renderActiveDiagram() {
         startOnLoad: false,
         securityLevel: "loose",
         theme: isDark ? "dark" : "default",
+        flowchart: { htmlLabels: false },
         themeVariables: isDark
             ? {
                   primaryColor: "#ff5e62",
@@ -851,44 +852,46 @@ function downloadActivePng() {
     const scale = 2;
 
     const cloned = svgEl.cloneNode(true);
+    cloned.setAttribute("xmlns", "http://www.w3.org/2000/svg");
     cloned.setAttribute("width", width);
     cloned.setAttribute("height", height);
     const svgStr = new XMLSerializer().serializeToString(cloned);
-    const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(svgBlob);
+    const dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
 
     const img = new Image();
+    img.crossOrigin = "anonymous";
     img.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = width * scale;
-        c.height = height * scale;
-        const ctx = c.getContext("2d");
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        ctx.fillStyle = isDark ? "#161c2a" : "#ffffff";
-        ctx.fillRect(0, 0, c.width, c.height);
-        ctx.scale(scale, scale);
-        ctx.drawImage(img, 0, 0, width, height);
-        URL.revokeObjectURL(url);
+        try {
+            const c = document.createElement("canvas");
+            c.width = width * scale;
+            c.height = height * scale;
+            const ctx = c.getContext("2d");
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            ctx.fillStyle = isDark ? "#161c2a" : "#ffffff";
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.scale(scale, scale);
+            ctx.drawImage(img, 0, 0, width, height);
 
-        c.toBlob((blob) => {
-            if (!blob) return;
-            const dlUrl = URL.createObjectURL(blob);
+            const pngData = c.toDataURL("image/png");
             const a = document.createElement("a");
             const base = slugify(state.currentResult?.metadata?.title || "podcast");
-            a.href = dlUrl;
+            a.href = pngData;
             a.download = `${base}-${state.activeDiagram}.png`;
             document.body.appendChild(a);
             a.click();
             a.remove();
-            URL.revokeObjectURL(dlUrl);
             showToast(`Downloaded ${base}-${state.activeDiagram}.png`);
-        }, "image/png");
+        } catch {
+            // Fallback cleanly to SVG if a browser taints foreignObject canvas
+            downloadActiveSvg();
+            showToast("Browser blocked PNG canvas export — downloaded lossless SVG instead.");
+        }
     };
     img.onerror = () => {
-        URL.revokeObjectURL(url);
-        showToast("PNG export failed — try downloading SVG instead.");
+        downloadActiveSvg();
+        showToast("Downloaded lossless SVG diagram instead.");
     };
-    img.src = url;
+    img.src = dataUrl;
 }
 
 // ---------- Export Builders ----------
