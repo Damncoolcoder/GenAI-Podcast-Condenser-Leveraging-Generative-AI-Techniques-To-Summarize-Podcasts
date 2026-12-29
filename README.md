@@ -17,11 +17,13 @@ Watch the full AI-narrated walkthrough covering the v1.0 → v2.0 evolution, mul
 
 [![Watch AI-Narrated HD Walkthrough on YouTube](https://img.youtube.com/vi/l2-PjilTQuw/hqdefault.jpg)](https://youtu.be/l2-PjilTQuw)
 
+[![Live Demo on Render](https://img.shields.io/badge/🚀_Live_Demo-Render_Studio-34D399?style=for-the-badge)](https://genai-podcast-condenser-studio.onrender.com)
 [![Watch on YouTube](https://img.shields.io/badge/▶_Watch_on_YouTube_(HD,_2m_11s)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/l2-PjilTQuw)
 [![Kaggle Writeup](https://img.shields.io/badge/Kaggle-Project_Writeup-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/writeups/imaazali/genai-podcast-condenser-v2-0-studio-summaries-m)
 
-> **Direct YouTube Link:** https://youtu.be/l2-PjilTQuw  
-> **Offline MP4 Copy:** [`docs/demo/genai_podcast_condenser_v2_demo.mp4`](docs/demo/genai_podcast_condenser_v2_demo.mp4)
+> **🚀 Live Web App:** https://genai-podcast-condenser-studio.onrender.com  
+> **▶ Direct YouTube Link:** https://youtu.be/l2-PjilTQuw  
+> **📥 Offline MP4 Copy:** [`docs/demo/genai_podcast_condenser_v2_demo.mp4`](docs/demo/genai_podcast_condenser_v2_demo.mp4)
 
 ---
 
