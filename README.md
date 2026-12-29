@@ -11,6 +11,16 @@
 
 ---
 
+## 🎬 AI-Narrated Video Walkthrough (HD • 2m 11s)
+
+Watch the full AI-narrated walkthrough covering the v1.0 → v2.0 evolution, multi-source ingestion, Map-Reduce + offline fallback architecture, interactive **Mind Map**, **Flow Chart**, **ERD Diagram**, grounded Q&A, and QA benchmarks:
+
+[![Watch Narrated Demo Video](https://img.shields.io/badge/▶_Watch_Narrated_HD_Demo_Video_(MP4,_2m_11s)-FF5E62?style=for-the-badge)](https://github.com/Damncoolcoder/GenAI-Podcast-Condenser-Leveraging-Generative-AI-Techniques-To-Summarize-Podcasts/blob/main/docs/demo/genai_podcast_condenser_v2_demo.mp4)
+
+> **Direct Download / Stream:** [`docs/demo/genai_podcast_condenser_v2_demo.mp4`](docs/demo/genai_podcast_condenser_v2_demo.mp4)
+
+---
+
 ## 📸 Screenshots & Visual Showcase
 
 ### 1. Studio Workspace & Executive Brief
