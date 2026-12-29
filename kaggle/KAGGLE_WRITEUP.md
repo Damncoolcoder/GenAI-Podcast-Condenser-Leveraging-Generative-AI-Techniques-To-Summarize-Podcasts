@@ -2,7 +2,8 @@
 
 **Subtitle:** Upgrading my 1st college AI project into a resilient, visual podcast intelligence studio with Map-Reduce summarization, Mermaid v11 diagrams, clickable chapters, audio recaps, and zero-key offline fallback.
 
-**GitHub Repository:** https://github.com/Damncoolcoder/GenAI-Podcast-Condenser-Leveraging-Generative-AI-Techniques-To-Summarize-Podcasts
+**GitHub Repository:** https://github.com/Damncoolcoder/GenAI-Podcast-Condenser-Leveraging-Generative-AI-Techniques-To-Summarize-Podcasts  
+**AI-Narrated HD Video Walkthrough:** https://youtu.be/l2-PjilTQuw
 
 ---
 
