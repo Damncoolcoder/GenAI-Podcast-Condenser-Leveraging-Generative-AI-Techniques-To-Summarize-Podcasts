@@ -15,9 +15,13 @@
 
 Watch the full AI-narrated walkthrough covering the v1.0 → v2.0 evolution, multi-source ingestion, Map-Reduce + offline fallback architecture, interactive **Mind Map**, **Flow Chart**, **ERD Diagram**, grounded Q&A, and QA benchmarks:
 
-[![Watch Narrated Demo Video](https://img.shields.io/badge/▶_Watch_Narrated_HD_Demo_Video_(MP4,_2m_11s)-FF5E62?style=for-the-badge)](https://github.com/Damncoolcoder/GenAI-Podcast-Condenser-Leveraging-Generative-AI-Techniques-To-Summarize-Podcasts/blob/main/docs/demo/genai_podcast_condenser_v2_demo.mp4)
+[![Watch AI-Narrated HD Walkthrough on YouTube](https://img.youtube.com/vi/l2-PjilTQuw/hqdefault.jpg)](https://youtu.be/l2-PjilTQuw)
 
-> **Direct Download / Stream:** [`docs/demo/genai_podcast_condenser_v2_demo.mp4`](docs/demo/genai_podcast_condenser_v2_demo.mp4)
+[![Watch on YouTube](https://img.shields.io/badge/▶_Watch_on_YouTube_(HD,_2m_11s)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/l2-PjilTQuw)
+[![Kaggle Writeup](https://img.shields.io/badge/Kaggle-Project_Writeup-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/writeups/imaazali/genai-podcast-condenser-v2-0-studio-summaries-m)
+
+> **Direct YouTube Link:** https://youtu.be/l2-PjilTQuw  
+> **Offline MP4 Copy:** [`docs/demo/genai_podcast_condenser_v2_demo.mp4`](docs/demo/genai_podcast_condenser_v2_demo.mp4)
 
 ---
 
